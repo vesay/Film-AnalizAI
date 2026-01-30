@@ -1,0 +1,6 @@
+@kendiyazdığım_HostAddress = http://localhost:5095
+
+GET {{kendiyazdığım_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
