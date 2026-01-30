@@ -6,7 +6,7 @@ using System.Windows;  // WPF temel özellikleri için
 
 namespace GeminiChatMasaüstü
 {
-    // API'den gelen cevap formatı (Senin backend yapına uygun)
+   
     public class FilmAnalizSonucu
     {
         public string filmin_adi { get; set; }
@@ -35,13 +35,13 @@ namespace GeminiChatMasaüstü
             {
                 secilenDosyaYolu = openFileDialog.FileName;
 
-                // Seçilen dosya ismini ekrandaki yazıya (txtDosyaYolu) yazdıralım
+                // Seçilen dosya ismini ekrandaki yazıya (txtDosyaYolu) yazdırma
                 // Path.GetFileName sadece dosya adını alır (örn: film.txt), uzun yolu almaz.
                 txtDosyaYolu.Text = System.IO.Path.GetFileName(secilenDosyaYolu);
-                txtDosyaYolu.Foreground = System.Windows.Media.Brushes.Black; // Yazı rengini koyulaştıralım
+                txtDosyaYolu.Foreground = System.Windows.Media.Brushes.Black; 
             }
         }
-        // SÜRÜKLE BIRAK İŞLEMİ İÇİN BU METODU EKLE
+        // SÜRÜKLE BIRAK İŞLEMİ 
         private void Border_Drop(object sender, DragEventArgs e)
         {
             // 1. Bırakılan şey bir dosya mı kontrol et
@@ -63,7 +63,7 @@ namespace GeminiChatMasaüstü
                     txtDosyaYolu.Text = System.IO.Path.GetFileName(dosya);
                     txtDosyaYolu.Foreground = System.Windows.Media.Brushes.Black;
 
-                    // Kullanıcıya küçük bir bilgi ver (İstersen silebilirsin)
+                    
                     // MessageBox.Show("Dosya başarıyla alındı!"); 
                 }
                 else
@@ -83,14 +83,14 @@ namespace GeminiChatMasaüstü
                 return;
             }
 
-            // Butonu kilitleyelim ki kullanıcı üst üste basmasın
+           
             btnAnalizEt.Content = "⏳ Analiz Ediliyor...";
             btnAnalizEt.IsEnabled = false;
             prgLoading.Visibility = Visibility.Visible;
 
             try
             {
-                // BURAYA DİKKAT: Senin API adresin. (Port numarası değişirse burayı güncelle)
+               // api adres
                 string apiUrl = "https://localhost:7046/api/txt/analyze-file";
 
                 using (var client = new HttpClient())

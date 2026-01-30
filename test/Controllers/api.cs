@@ -2,9 +2,9 @@
 using Microsoft.SemanticKernel;
 using System.Text.Json;
 
-namespace test.Controllers // Buradaki namespace senin proje adınla aynı olmalı
+namespace test.Controllers 
 {
-    [Route("api/[controller]")] // Adresleme: api/txt şeklinde olacak
+    [Route("api/[controller]")] 
     [ApiController]
     public class txtController : ControllerBase
     {
@@ -19,19 +19,19 @@ namespace test.Controllers // Buradaki namespace senin proje adınla aynı olmal
             }
 
             // 2. Dpsya okuma (READING)
-            // Dosyayı diske kaydetmeden, doğrudan RAM'de okuyoruz (Daha hızlı
+            // Dosyayı diske kaydetmeden, doğrudan RAM'de okuyoruz
             string dosyaIcerigi = "";
             using (var reader = new StreamReader(file.OpenReadStream()))
             {
                 dosyaIcerigi = await reader.ReadToEndAsync();
             }
 
-            // Eğer dosya boşsa boşuna AI'ya gitmeyelim
+            // Eğer dosya boşsa boşuna AI'ya gitmemek için 
             if (string.IsNullOrWhiteSpace(dosyaIcerigi))
                 return BadRequest("Dosya içi boş veya okunmadı.");
 
             // --- 3. GEMINI AI KURULUMU ---
-            // Buraya dikkat: Google API Anahtarını buraya yazıyorsun.
+            // Buraya dikkat: Google API key buraya yazılılır
             string apiKey = "API KEY";
             string modelId = "gemini-2.5-flash";
             
@@ -61,7 +61,7 @@ namespace test.Controllers // Buradaki namespace senin proje adınla aynı olmal
                 // sonucu kullanıcıya dönme
                 string gelenHamMetin = sonuc.ToString();
 
-                //2. temizlik yap
+                
                 string temizMetin = gelenHamMetin
                     .Replace("```json", "")
                     .Replace("```", "")
@@ -76,7 +76,7 @@ namespace test.Controllers // Buradaki namespace senin proje adınla aynı olmal
             }
             catch (Exception ex)
             {
-                // Bir hata olursa (mesela API Key yanlıştır) burada yakalarız
+                
                 return StatusCode(500, $"Yapay zeka hatası: {ex.Message}");
             }
 
